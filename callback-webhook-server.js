@@ -1160,6 +1160,11 @@ app.get('/api/lookup-number', async (req, res) => {
 // in /webhook/stripe once Stripe confirms payment via checkout.session.completed.
 
 app.post('/api/onboard', async (req, res) => {
+  // Prototype: no checkout unless SIGNUPS_OPEN=true is set in the environment.
+  if (process.env.SIGNUPS_OPEN !== 'true') {
+    return res.status(503).json({ error: 'Sign-ups are closed. No payment will be taken.' });
+  }
+
   const { email, businessName, industry, phone, clerkUserId } = req.body;
 
   if (!email || !businessName || !phone) {

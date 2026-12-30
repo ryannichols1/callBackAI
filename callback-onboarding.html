@@ -776,6 +776,10 @@ nav {
 </div><!-- /.onboard-wrap -->
 
 <script>
+// Prototype: sign-ups and payments are switched off.
+const SIGNUPS_OPEN = false;
+const SIGNUPS_CLOSED_MSG = 'CallBack AI is a prototype and sign-ups are closed. No payment will be taken.';
+
 let step = 1;
 let biz = {};
 let _clerkReadyPromise = null;
@@ -913,6 +917,13 @@ function isValidEmail(e) {
 
 // ── Step 1: Business details ──────────────────────────────────────────────────
 function step1Next() {
+  if (!SIGNUPS_OPEN) {
+    const closed = document.getElementById('err-1');
+    closed.textContent = SIGNUPS_CLOSED_MSG;
+    closed.classList.add('show');
+    return;
+  }
+
   const name     = document.getElementById('bizName').value.trim();
   const email    = document.getElementById('bizEmail').value.trim();
   const industry = document.getElementById('bizIndustry').value;
@@ -995,6 +1006,12 @@ async function createClerkAccount() {
 async function step3Pay() {
   const btn = document.getElementById('payBtn');
   const err = document.getElementById('err-3');
+
+  if (!SIGNUPS_OPEN) {
+    err.textContent = SIGNUPS_CLOSED_MSG;
+    err.classList.add('show');
+    return;
+  }
 
   btn.disabled = true;
   btn.textContent = 'Redirecting to Stripe...';
