@@ -2,7 +2,7 @@
 
 Missed-call recovery for small businesses. When a call goes unanswered, CallBack AI texts the caller back automatically, holds the SMS conversation with Claude, and logs everything to a dashboard so the owner can see which missed calls turned into jobs.
 
-**Live:** [callbackai.ie](https://callbackai.ie)
+**Status:** Prototype, not currently running. UK number setup through Twilio was never completed.
 
 ## How it works
 
